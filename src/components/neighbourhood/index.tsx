@@ -1,14 +1,11 @@
 import { type JSX, useEffect, useState } from "react";
 
-type FoodKind = "bagel" | "burrito" | "cheesePockets" | "protein";
-// | "beans"
-// | "burrito"
-// | "cheesePockets"
-// | "protein";
-// | "crunchies"
-// | "rice"
-// | "seeds"
-// | "side";
+type FoodKind =
+  | "bagel"
+  | "burrito"
+  | "cheesePockets"
+  | "friedPockets"
+  | "protein";
 
 type HouseDonation = {
   [Kind in FoodKind as `${Kind}Amount`]: number;
@@ -31,17 +28,11 @@ function hasDonation() {
 
 function receiveDonation(foodKind: FoodKind): number {
   const FOODKIND_PRIMES_TABLE: Record<FoodKind, number[]> = {
-    // "beans": [11, 13, 17, 19],
-    // burrito: [1],
-    // cheesePockets: [1],
     bagel: [1],
     burrito: [1],
     cheesePockets: [1],
+    friedPockets: [1],
     protein: [17, 19, 23, 29],
-    // "crunchies": [17, 19, 23, 29, 31, 37, 41, 43, 47],
-    // "rice": [41, 43, 47, 53, 59, 61, 67, 71, 73, 79],
-    // "seeds": [17, 19, 23, 29],
-    // "side": [23, 29, 31, 37, 41, 43, 47],
   };
 
   const PRIMES = FOODKIND_PRIMES_TABLE[foodKind];
@@ -62,6 +53,7 @@ function setNeighbourhoodDonationsCB(
         bagelAmount: receiveDonation("bagel"),
         burritoAmount: receiveDonation("burrito"),
         cheesePocketsAmount: receiveDonation("cheesePockets"),
+        friedPocketsAmount: receiveDonation("friedPockets"),
         proteinAmount: receiveDonation("protein"),
         visited: false,
       };
@@ -108,6 +100,7 @@ function Neighbourhood(): JSX.Element {
       bagelTotal: 0,
       burritoTotal: 0,
       cheesePocketsTotal: 0,
+      friedPocketsTotal: 0,
       proteinTotal: 0,
     };
 
@@ -121,11 +114,13 @@ function Neighbourhood(): JSX.Element {
           bagelAmount,
           burritoAmount,
           cheesePocketsAmount,
+          friedPocketsAmount,
           proteinAmount,
         } = houseDonation;
         acc.bagelTotal += bagelAmount;
         acc.burritoTotal += burritoAmount;
         acc.cheesePocketsTotal += cheesePocketsAmount;
+        acc.friedPocketsTotal += friedPocketsAmount;
         acc.proteinTotal += proteinAmount;
 
         return acc;
@@ -140,6 +135,7 @@ function Neighbourhood(): JSX.Element {
         bagelAmount,
         burritoAmount,
         cheesePocketsAmount,
+        friedPocketsAmount,
         proteinAmount,
         visited,
       } = houseDonation;
@@ -151,6 +147,7 @@ function Neighbourhood(): JSX.Element {
           <p>{`Please have some bagels: ${bagelAmount}`}</p>
           <p>{`Please have some burritos: ${burritoAmount}`}</p>
           <p>{`Please have some cheese pockets: ${cheesePocketsAmount}`}</p>
+          <p>{`Please have some fried pockets: ${friedPocketsAmount}`}</p>
           <p>{`Please have some protein: ${proteinAmount}`}</p>
         </div>
       ) : (
@@ -162,8 +159,13 @@ function Neighbourhood(): JSX.Element {
     },
   );
 
-  const { bagelTotal, burritoTotal, cheesePocketsTotal, proteinTotal } =
-    sumDonations(neighbourhoodDonations, housesRevealed);
+  const {
+    bagelTotal,
+    burritoTotal,
+    cheesePocketsTotal,
+    friedPocketsTotal,
+    proteinTotal,
+  } = sumDonations(neighbourhoodDonations, housesRevealed);
 
   const neighbourhoodAlmsElement = (
     <div className="totals">
@@ -171,6 +173,7 @@ function Neighbourhood(): JSX.Element {
       <p>{`Bagels: ${bagelTotal}`}</p>
       <p>{`Burrito: ${burritoTotal}`}</p>
       <p>{`Cheese Pockets: ${cheesePocketsTotal}`}</p>
+      <p>{`Fried Pockets: ${friedPocketsTotal}`}</p>
       <p>{`Protein: ${proteinTotal}`}</p>
     </div>
   );
