@@ -2,6 +2,7 @@ import { type JSX, useEffect, useState } from "react";
 
 type FoodKind =
   | "bagel"
+  | "bakedPie"
   | "burrito"
   | "cheesePockets"
   | "friedPockets"
@@ -29,6 +30,7 @@ function hasDonation() {
 function receiveDonation(foodKind: FoodKind): number {
   const FOODKIND_PRIMES_TABLE: Record<FoodKind, number[]> = {
     bagel: [1],
+    bakedPie: [1],
     burrito: [1],
     cheesePockets: [1],
     friedPockets: [1],
@@ -51,6 +53,7 @@ function setNeighbourhoodDonationsCB(
     (acc, _curr, index) => {
       const state: HouseDonation = {
         bagelAmount: receiveDonation("bagel"),
+        bakedPieAmount: receiveDonation("bakedPie"),
         burritoAmount: receiveDonation("burrito"),
         cheesePocketsAmount: receiveDonation("cheesePockets"),
         friedPocketsAmount: receiveDonation("friedPockets"),
@@ -98,6 +101,7 @@ function Neighbourhood(): JSX.Element {
   ): TotalAlms {
     const initialAcc: TotalAlms = {
       bagelTotal: 0,
+      bakedPieTotal: 0,
       burritoTotal: 0,
       cheesePocketsTotal: 0,
       friedPocketsTotal: 0,
@@ -112,12 +116,14 @@ function Neighbourhood(): JSX.Element {
 
         const {
           bagelAmount,
+          bakedPieAmount,
           burritoAmount,
           cheesePocketsAmount,
           friedPocketsAmount,
           proteinAmount,
         } = houseDonation;
         acc.bagelTotal += bagelAmount;
+        acc.bakedPieTotal += bakedPieAmount;
         acc.burritoTotal += burritoAmount;
         acc.cheesePocketsTotal += cheesePocketsAmount;
         acc.friedPocketsTotal += friedPocketsAmount;
@@ -133,6 +139,7 @@ function Neighbourhood(): JSX.Element {
     (houseDonation, index) => {
       const {
         bagelAmount,
+        bakedPieAmount,
         burritoAmount,
         cheesePocketsAmount,
         friedPocketsAmount,
@@ -145,6 +152,7 @@ function Neighbourhood(): JSX.Element {
           <h3>🤗💐🌷🌹 House {index + 1} 🙏🌸🌺</h3>
 
           <p>{`Please have some bagels: ${bagelAmount}`}</p>
+          <p>{`Please have some baked pies: ${bakedPieAmount}`}</p>
           <p>{`Please have some burritos: ${burritoAmount}`}</p>
           <p>{`Please have some cheese pockets: ${cheesePocketsAmount}`}</p>
           <p>{`Please have some fried pockets: ${friedPocketsAmount}`}</p>
@@ -161,6 +169,7 @@ function Neighbourhood(): JSX.Element {
 
   const {
     bagelTotal,
+    bakedPieTotal,
     burritoTotal,
     cheesePocketsTotal,
     friedPocketsTotal,
@@ -171,6 +180,7 @@ function Neighbourhood(): JSX.Element {
     <div className="totals">
       <h2>Neighbourhood Alms</h2>
       <p>{`Bagels: ${bagelTotal}`}</p>
+      <p>{`Baked Pies: ${bakedPieTotal}`}</p>
       <p>{`Burrito: ${burritoTotal}`}</p>
       <p>{`Cheese Pockets: ${cheesePocketsTotal}`}</p>
       <p>{`Fried Pockets: ${friedPocketsTotal}`}</p>
